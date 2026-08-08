@@ -27,7 +27,7 @@ Adotaremos a vertente **Minimalista Flat**:
 * **Micro-interações:** Os botões não precisam ser enormes. O charme estará no *Hover* (quando você passar o mouse por cima do botão de "Copiar", ele brilha suavemente em Roxo Neon).
 
 ## 4. O "Sentimento" da Interface
-O objetivo final de UX (Experiência do Usuário) é que, ao abrir o **Knowledge Hub**, você sinta que está usando uma ferramenta paga e cara. A interface não deve "gritar" por atenção, ela deve sair do caminho para que o seu Prompt seja a verdadeira estrela da tela.
+O objetivo final de UX (Experiência do Usuário) é que, ao abrir o **Acervo**, você sinta que está usando uma ferramenta paga e cara. A interface não deve "gritar" por atenção, ela deve sair do caminho para que o seu Prompt seja a verdadeira estrela da tela.
 
 ## 5. Documentos Relacionados
 

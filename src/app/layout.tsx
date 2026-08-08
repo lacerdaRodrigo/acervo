@@ -15,7 +15,7 @@ const jetBrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Knowledge Hub",
+  title: "Acervo",
   description: "Base de conhecimento pessoal — prompts, guias e anotações técnicas.",
 };
 

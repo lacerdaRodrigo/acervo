@@ -7,7 +7,7 @@ Este documento descreve a organização do **repositório como um todo** (pastas
 ## 1. Árvore Esperada na Raiz do Repositório
 
 ```text
-projeto-web/
+acervo/
 │
 ├── docs/                      # Documentação viva do projeto (SDD)
 │   ├── 00-visao-do-produto/

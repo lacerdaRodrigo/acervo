@@ -1,6 +1,6 @@
 # UI/UX — Telas e Componentes (spec do protótipo)
 
-Mapa das telas do protótipo `Knowledge Hub` e dos componentes reutilizáveis, ligando cada um à estrutura Feature-First (`src/funcionalidades/`).
+Mapa das telas do protótipo (`prototipo-acervo.html`) e dos componentes reutilizáveis, ligando cada um à estrutura Feature-First (`src/funcionalidades/`).
 
 ---
 

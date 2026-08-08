@@ -1,7 +1,7 @@
 # Arquitetura — Visão Geral
 
 ## 1. O Modelo Cliente-Servidor
-A arquitetura do **Knowledge Hub** será baseada no padrão clássico e mais utilizado no mercado: **Cliente-Servidor**. 
+A arquitetura do **Acervo** será baseada no padrão clássico e mais utilizado no mercado: **Cliente-Servidor**. 
 
 Para um Desenvolvedor ou QA entender facilmente, pense em um restaurante:
 * **O Cliente (Frontend / Next.js):** É o seu garçom e o salão. O papel do Next.js é exclusivamente desenhar as telas bonitas, receber os cliques do usuário, pegar o texto que você digitou e "anotar o pedido". Ele **não** guarda os dados permanentemente. Ele usa o *Zustand* pra lembrar o que está acontecendo na tela naquele momento (ex: um modal está aberto) e o *TanStack Query* pra lembrar dos dados que já buscou no Supabase (com cache e atualização automática).
@@ -28,4 +28,4 @@ Como estamos focando em boas práticas (Clean Code / SOLID), nós vamos separar 
 - **O Supabase NÃO sabe como o site é desenhado:** Ele não faz ideia se o botão do site é azul ou vermelho, ele só entrega e guarda informações (JSON).
 
 **Por que isso é ensinado assim na Engenharia de Software?**
-Porque se daqui a 1 ano você decidir criar a versão Mobile (Aplicativo Android/iOS) do Knowledge Hub, você **não vai precisar mexer em nenhuma linha do Backend**. O Supabase já está pronto servindo dados, você só vai criar telas novas no app para consumir esses mesmos dados!
+Porque se daqui a 1 ano você decidir criar a versão Mobile (Aplicativo Android/iOS) do Acervo, você **não vai precisar mexer em nenhuma linha do Backend**. O Supabase já está pronto servindo dados, você só vai criar telas novas no app para consumir esses mesmos dados!

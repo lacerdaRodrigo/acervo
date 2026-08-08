@@ -1,4 +1,4 @@
-# Knowledge Hub
+# Acervo
 
 Uma **base de conhecimento pessoal** (Personal Knowledge Base) para centralizar o que se usa no dia a dia — documentações, prompts de IA, snippets de código, casos de teste, anotações — com editor Markdown, busca, categorias e favoritos. Uso single-user na V1, arquitetura pensada para escalar depois.
 
@@ -56,4 +56,4 @@ Para desenvolver neste repositório, veja também [`CLAUDE.md`](CLAUDE.md) (conv
 
 ## Licença / status
 
-Projeto pessoal de estudos. **V1 (MVP) funcionalmente completa** — os próximos passos (V2/V3: compartilhamento, IA, multiusuário) estão no [roadmap](docs/08-roadmap/). Repositório: [`lacerdaRodrigo/site-pessoal`](https://github.com/lacerdaRodrigo/site-pessoal).
+Projeto pessoal de estudos. **V1 (MVP) funcionalmente completa** — os próximos passos (V2/V3: compartilhamento, IA, multiusuário) estão no [roadmap](docs/08-roadmap/). Repositório: [`lacerdaRodrigo/acervo`](https://github.com/lacerdaRodrigo/acervo).

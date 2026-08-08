@@ -29,7 +29,7 @@ Este documento detalha **o que** cada peça da stack faz e **por que** foi escol
 
 ### Next.js + TypeScript (em vez de Flutter Web + Dart)
 - **Hospedagem já decidida é a Vercel** (ver ADR 06) — Next.js é o framework da própria Vercel, o que dá deploy zero-config e otimizações automáticas que o Flutter Web (servido como estático genérico) não aproveita.
-- **Conteúdo é o núcleo do produto:** o Knowledge Hub é, essencialmente, uma aplicação de leitura/escrita de Markdown. O ecossistema React/Next tem bibliotecas maduras para isso, o que resolve diretamente o "Ponto em Aberto" da seção 3.
+- **Conteúdo é o núcleo do produto:** o Acervo é, essencialmente, uma aplicação de leitura/escrita de Markdown. O ecossistema React/Next tem bibliotecas maduras para isso, o que resolve diretamente o "Ponto em Aberto" da seção 3.
 - **SEO nativo:** o roadmap V2 do README menciona "portfólio público de anotações" — conteúdo que precisa ser indexado por buscadores. Next.js renderiza no servidor por padrão, o que favorece isso; Flutter Web (client-side, renderizado em canvas/JS pesado) é historicamente fraco em SEO.
 - **TypeScript como equivalente ao null-safety do Dart:** mantém a rede de segurança de tipagem forte que o projeto já valorizava, e é também o padrão do ferramental de teste (Playwright, Cypress) — reforça diretamente habilidades relevantes para a área de QA do Rodrigo.
 - O objetivo de aprender Flutter (citado na versão anterior deste documento) deixou de ser um fator decisivo *para este projeto*: já existe um app separado em Flutter cobrindo esse objetivo de aprendizado. Ver ADR 07 em `06-decisoes-tecnicas.md` para o histórico completo dessa decisão.
@@ -52,7 +52,7 @@ Este documento detalha **o que** cada peça da stack faz e **por que** foi escol
 ### CSS Modules / CSS puro (em vez de Tailwind CSS)
 - **Decisão confirmada com Rodrigo em 2026-07-02.** O projeto já tem um Design System próprio, com tokens visuais extraídos do protótipo aprovado (`docs/05-ui-ux/02-tokens-visuais.md`) e a decisão de "Construção de componentes do zero" registrada no README.
 - Tailwind CSS é uma opção popular no ecossistema Next.js, mas estiliza via classes utilitárias (ex: `bg-black text-purple-500`), o que substituiria a convenção de tokens já definida por uma convenção de classes diferente — sem ganho real, já que o visual não parte de um design genérico a ser customizado, e sim de um sistema já desenhado.
-- CSS Modules (nativo do Next.js, sem instalação extra) mantém o CSS escopado por componente e permite consumir os tokens diretamente (via variáveis CSS), preservando a mesma lógica do protótipo em `Knowledge Hub (standalone).html`.
+- CSS Modules (nativo do Next.js, sem instalação extra) mantém o CSS escopado por componente e permite consumir os tokens diretamente (via variáveis CSS), preservando a mesma lógica do protótipo em `prototipo-acervo.html`.
 
 ### Supabase (em vez de Firebase)
 - Banco relacional (PostgreSQL) em vez de NoSQL — mais adequado para dados estruturados como categorias/tags/documentos com relacionamentos.

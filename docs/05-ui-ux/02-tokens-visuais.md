@@ -1,6 +1,6 @@
 # UI/UX — Tokens Visuais (extraídos do protótipo)
 
-Este documento traduz o protótipo `Knowledge Hub` em **valores exatos** para virarem o tema do Next.js (`src/nucleo/tema/`). Nada aqui é "achismo": é o que está desenhado nas telas.
+Este documento traduz o protótipo (`prototipo-acervo.html`) em **valores exatos** para virarem o tema do Next.js (`src/nucleo/tema/`). Nada aqui é "achismo": é o que está desenhado nas telas.
 
 > 💡 Regra: nenhum componente usa cor/tamanho "solto". Tudo sai destes tokens.
 

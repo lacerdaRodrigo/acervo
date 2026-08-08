@@ -16,6 +16,11 @@ Cada caso tem um ID (`CT-XX`) que aparece também no nome do teste automatizado 
 - **Passos:** Abrir a gaveta e clicar no overlay "Fechar menu".
 - **Resultado esperado:** O overlay some e o botão "Abrir menu" volta a `aria-expanded="false"`.
 
+## CT-106 — Exibe a versão do app no rodapé do menu
+- **Pré-condições:** `AppShell` renderizado. Fora de um build do Next, `NEXT_PUBLIC_VERSAO` não existe e `VERSAO` (`src/nucleo/versao.ts`) cai no fallback `"dev"`.
+- **Passos:** Renderizar o `AppShell` e procurar o texto `v${VERSAO}` no rodapé.
+- **Resultado esperado:** A versão aparece prefixada por `v`. O que o caso protege é o contrato de renderização — que a versão seja exibida e nunca renderize `vundefined` —, não o número em si, que só é resolvido no build (ver `next.config.ts`).
+
 ---
 
 ## Como rodar

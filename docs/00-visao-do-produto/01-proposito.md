@@ -5,7 +5,7 @@ Atualmente, o armazenamento de informações de uso diário (como trechos de có
 Essa fragmentação gera lentidão na busca e dificulta a consulta rápida durante o fluxo de trabalho no ambiente corporativo. Além disso, a dependência de plataformas de terceiros não proporciona a propriedade total dos dados nem a oportunidade de construir um produto próprio que comprove a capacidade técnica do desenvolvedor.
 
 ## 2. Missão do Sistema
-A missão do **Knowledge Hub** é atuar como uma plataforma web proprietária e centralizada, servindo como o principal ambiente de apoio profissional. Ele deve armazenar, organizar e disponibilizar de forma impecável recursos importantes para consulta imediata, elevando o nível de profissionalismo e a produtividade do usuário.
+A missão do **Acervo** é atuar como uma plataforma web proprietária e centralizada, servindo como o principal ambiente de apoio profissional. Ele deve armazenar, organizar e disponibilizar de forma impecável recursos importantes para consulta imediata, elevando o nível de profissionalismo e a produtividade do usuário.
 
 ## 3. Fronteiras do Sistema (Limites do Projeto)
 * **Dentro do Escopo:** O núcleo da aplicação na Versão 1 deve garantir a gestão completa: criação, leitura, edição e exclusão (CRUD) de documentos e prompts. A interface deve ser focada em extrema simplicidade e facilidade de uso, sem confusões ou atritos.

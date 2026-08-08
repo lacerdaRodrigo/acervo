@@ -45,7 +45,7 @@ Nenhum desses valores fica escrito no código ou no repositório — todos vivem
 
 A pipeline completa descrita nas seções 2-4 (gates de lint/teste/migrations antes do deploy) **ainda não existe** — é o alvo, alinhado ao "Critério de saída da V1" do roadmap (`docs/08-roadmap/01-roadmap-detalhado.md`). Antes de montá-la, decidiu-se ativar um passo intermediário para resolver uma necessidade imediata: testar o app fora do `localhost`.
 
-**Decisão:** conectar o repositório `lacerdaRodrigo/site-pessoal` diretamente à Vercel (import do projeto no painel, sem passar pelo GitHub Actions ainda). Isso ativa o comportamento **padrão** da integração Vercel↔GitHub:
+**Decisão:** conectar o repositório `lacerdaRodrigo/acervo` diretamente à Vercel (import do projeto no painel, sem passar pelo GitHub Actions ainda). Isso ativa o comportamento **padrão** da integração Vercel↔GitHub:
 - Todo `push` na branch `main` gera um deploy de produção automático.
 - Toda outra branch/PR gera uma **URL de preview** própria, isolada, sem afetar produção.
 
@@ -56,7 +56,7 @@ A pipeline completa descrita nas seções 2-4 (gates de lint/teste/migrations an
 - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
 - `NEXT_PUBLIC_SITE_URL` não é definida na Vercel — o código (`src/funcionalidades/autenticacao/dados/acoes.ts`) já tem fallback automático para a variável `VERCEL_URL` (injetada pela própria Vercel em todo deploy, com valor diferente por preview), usada para montar o link de confirmação de e-mail (ver `docs/04-backend/01-supabase-e-seguranca.md`, seção 5).
 
-**Ajuste necessário no painel do Supabase:** a cada novo domínio de preview, a URL precisa estar na allow-list de **Authentication → URL Configuration → Redirect URLs**. Como as URLs de preview da Vercel mudam a cada deploy, usa-se um padrão com wildcard (ex: `https://site-pessoal-*.vercel.app/**`) em vez de cadastrar uma URL fixa por deploy.
+**Ajuste necessário no painel do Supabase:** a cada novo domínio de preview, a URL precisa estar na allow-list de **Authentication → URL Configuration → Redirect URLs**. Como as URLs de preview da Vercel mudam a cada deploy, usa-se um padrão com wildcard (ex: `https://acervo-*.vercel.app/**`) em vez de cadastrar uma URL fixa por deploy.
 
 ## 6. CI de Qualidade no GitHub Actions (implementado em 2026-07-05)
 
@@ -89,6 +89,8 @@ Os testes E2E (Playwright) ganharam workflow próprio, `.github/workflows/e2e.ym
 >
 > **Efeito colateral descoberto na mesma investigação (2026-07-06): dois projetos Vercel no mesmo repositório.** O repositório estava conectado a **dois** projetos Vercel (`site-pessoal` e `site-pessoal-wgis`) — provável import duplicado; a Vercel acrescenta um sufixo aleatório (`-wgis`) quando o nome já existe. Cada projeto buildava o mesmo commit e emitia seu próprio `deployment_status`, disparando o E2E **duas vezes** por push, com dois checks de nome idêntico (`Playwright contra o deploy`). Pior: como o secret de bypass é **por projeto** e o GitHub Secret guarda um único valor, no máximo um dos dois E2E poderia passar — e a branch protection, que exige aquele check verde, nunca ficaria satisfeita. **Consolidou-se em `site-pessoal-wgis`** (o domínio já referenciado neste doc, no `README.md` e no `playwright.config.ts`); o projeto `site-pessoal` foi excluído e o secret de bypass foi regenerado no projeto que ficou. Lição: um repositório deve estar ligado a **um** projeto Vercel — dois deploys do mesmo commit é sinal de import duplicado.
 
+> 📌 **Nota de leitura (rename de 2026-08-07):** os nomes `site-pessoal` e `site-pessoal-wgis` acima são **históricos** — ficam preservados de propósito, porque descrevem incidentes reais de julho/2026 e reescrevê-los tornaria a narrativa incoerente. O repositório passou a se chamar `acervo` e o projeto Vercel foi renomeado junto; a URL de produção atual é a que está no `playwright.config.ts`. O rename da Vercel **não** regenera o secret de bypass nem refaz o vínculo com o GitHub — a lição acima continua valendo: renomear é seguro, reimportar o repositório não.
+
 ## 8. Fluxo de Trabalho: branch + Pull Request, `main` protegida (decidido em 2026-07-05)
 
 Decisão registrada como **ADR 11** (`docs/01-arquitetura/06-decisoes-tecnicas.md`) — contexto e consequências completos lá. Resumo operacional:
@@ -113,3 +115,20 @@ GitHub → repositório → **Settings → Branches → Add classic branch prote
 > ⚠️ **Limitação do plano gratuito (descoberta em 2026-07-06):** em repositório **privado**, o GitHub Free permite *criar* a regra, mas **não a aplica** — o próprio painel avisa: *"Your rules won't be enforced on this private repository until you move to a GitHub Team or Enterprise organization account"*. Por isso (somado ao alinhamento com o portfólio público do roadmap V2 e aos ganhos de Actions ilimitado + CodeQL gratuito), o repositório foi tornado **público** em 2026-07-06 — decisão registrada no `README.md`, tomada após varredura completa do histórico do Git confirmar que nenhum segredo foi jamais commitado.
 
 > ✅ **Regra ativada e validada de ponta a ponta (2026-07-06):** a proteção da `main` passou a valer de fato e o **PR #1** foi o primeiro a percorrer todo o fluxo — CI + E2E verdes → merge → deploy de produção. **Armadilha encontrada no primeiro merge:** a opção **"Require approvals"** tinha sido marcada, e num projeto solo o GitHub **não deixa o autor aprovar o próprio PR** — o merge fica travado com *"At least 1 approving review is required"* mesmo com todos os checks verdes. Correção: `Settings → Branches → Edit rule` → **desmarcar "Require approvals"** (pôr 0), mantendo as três opções acima. É exatamente o alerta que já estava na lista de ativação (*"sem marcar Require approvals"*) — reforçado aqui porque custou uma depuração. Outro ponto de confusão da mesma sessão: o merge de um PR é feito **no botão do site do GitHub**, não pelo `git` local — a `main` protegida rejeita push direto, então tentar mergear pela linha de comando não funciona (e isso é a proteção agindo como esperado).
+
+## 9. Versionamento automático (implementado em 2026-08-07)
+
+O `package.json` é a **fonte única** da versão. O workflow `.github/workflows/versao.yml` incrementa o patch automaticamente **na branch do PR**, antes do merge; o `next.config.ts` inlina esse valor no bundle durante o build (`NEXT_PUBLIC_VERSAO`), e o `AppShell` o exibe no rodapé do menu lateral.
+
+**Por que no PR, e não na `main` depois do merge** — que é como funciona o projeto irmão `alta`. Duas restrições deste repositório impedem aquela receita:
+
+1. A `main` é protegida com `enforce_admins: true` (ADR 11). Nem o dono nem o `github-actions[bot]` empurram commit direto nela; o push do bump seria rejeitado.
+2. O deploy é da integração nativa Vercel↔GitHub (seção 5), não do Actions. A Vercel começa a compilar no mesmo instante do push, então um bump pós-merge só entraria no deploy **seguinte** — o site no ar exibiria permanentemente uma versão a menos do que o repositório declara.
+
+Bumpando na branch do PR os dois problemas desaparecem: branches de feature não são protegidas, e no momento do merge a `main` já carrega o número certo, que é o mesmo que a Vercel compila.
+
+**Idempotência (e por que não há laço infinito):** o passo compara a versão do PR com a da `main` via `sort -V`. Se o PR já está à frente, ele encerra sem fazer nada. O push do bot dispara um novo evento `synchronize`, que cai exatamente nesse caso e para. O mesmo mecanismo faz um **bump manual de minor/major ser respeitado** em vez de sobrescrito — basta editar o `package.json` na branch e o workflow não mexe.
+
+**Exclusões:** PRs do Dependabot e de forks são pulados — recebem um `GITHUB_TOKEN` somente-leitura, e o Dependabot ainda força-empurra suas branches, o que descartaria o commit de bump.
+
+**Versão inicial:** `1.0.0`, fixada no rename de 2026-08-07. O `0.1.0` anterior contradizia o README e o roadmap, que dão a V1 como funcionalmente completa.
