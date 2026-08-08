@@ -2,6 +2,7 @@ import { cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { AppShell } from "./AppShell";
+import { VERSAO } from "@/nucleo/versao";
 
 // Dependências externas do shell viram stubs: a rota atual (usePathname), a
 // Server Action de logout e o seletor de tema (que depende do contexto de tema).
@@ -13,7 +14,7 @@ vi.mock("@/funcionalidades/perfil/apresentacao/SeletorDeTema", () => ({
 }));
 
 // Casos de teste documentados em
-// docs/06-testes/casos-testes/componentes/app-shell.md (CT-89 e CT-90).
+// docs/06-testes/casos-testes/componentes/app-shell.md (CT-89, CT-90 e CT-106).
 describe("AppShell (gaveta mobile)", () => {
   // Sem `globals: true` no Vitest, a limpeza automática não roda.
   afterEach(cleanup);
@@ -47,5 +48,14 @@ describe("AppShell (gaveta mobile)", () => {
       "aria-expanded",
       "false",
     );
+  });
+
+  // Fora de um build do Next a variável inlinada não existe, então VERSAO cai
+  // no fallback "dev" — o que este teste protege é o contrato de renderização
+  // (a versão aparece, prefixada por "v"), não o número em si.
+  it("CT-106: exibe a versão do app no rodapé do menu", () => {
+    render(<AppShell email="rod@exemplo.com">conteúdo</AppShell>);
+
+    expect(screen.getByText(`v${VERSAO}`)).toBeInTheDocument();
   });
 });

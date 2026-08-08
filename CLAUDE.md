@@ -1,6 +1,6 @@
 # CLAUDE.md — contexto do agente
 
-Base de conhecimento pessoal (Knowledge Hub). O que o produto é, escopo e roadmap: `README.md` e `docs/`. Este arquivo é só o **não-óbvio** para trabalhar aqui — o que não dá para descobrir lendo o código ou o `git log`.
+Base de conhecimento pessoal (Acervo). O que o produto é, escopo e roadmap: `README.md` e `docs/`. Este arquivo é só o **não-óbvio** para trabalhar aqui — o que não dá para descobrir lendo o código ou o `git log`.
 
 ## Comandos
 

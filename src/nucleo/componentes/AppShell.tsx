@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { sair } from "@/funcionalidades/autenticacao/dados/acoes";
 import { SeletorDeTema } from "@/funcionalidades/perfil/apresentacao/SeletorDeTema";
+import { VERSAO } from "@/nucleo/versao";
 import estilos from "./appShell.module.css";
 
 // Casca da área autenticada: sidebar fixa no desktop e, abaixo de 768px, uma
@@ -59,8 +60,8 @@ export function AppShell({
           ☰
         </button>
         <Link href="/inicio" className={estilos.marca} onClick={fechar}>
-          <span className={estilos.logo}>K</span>
-          <span>Knowledge Hub</span>
+          <span className={estilos.logo}>A</span>
+          <span>Acervo</span>
         </Link>
       </div>
 
@@ -80,8 +81,8 @@ export function AppShell({
         aria-label="Navegação principal"
       >
         <Link href="/inicio" className={estilos.marca} onClick={fechar}>
-          <span className={estilos.logo}>K</span>
-          <span>Knowledge Hub</span>
+          <span className={estilos.logo}>A</span>
+          <span>Acervo</span>
         </Link>
 
         <Link
@@ -116,6 +117,7 @@ export function AppShell({
               Sair
             </button>
           </form>
+          <span className={estilos.versao}>v{VERSAO}</span>
         </div>
       </aside>
 

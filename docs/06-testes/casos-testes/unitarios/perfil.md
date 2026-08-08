@@ -82,7 +82,7 @@ O nome de exibição é **opcional** (a coluna `perfis.nome_completo` é nullabl
 ## Tema — `ProvedorDeTema` e `scriptAntiFlash`
 
 ## CT-59 — Provider usa o tema salvo no localStorage ao montar
-- **Pré-condições:** `localStorage["kh-tema"] = "escuro"` e `matchMedia` mockado.
+- **Pré-condições:** `localStorage["acervo-tema"] = "escuro"` e `matchMedia` mockado.
 - **Passos:** Renderizar `<ProvedorDeTema>` com um componente de teste que lê `useTema()`.
 - **Resultado esperado:** O tema atual vira `"escuro"` e o `<html>` recebe `data-tema="escuro"` / `data-tema-resolvido="escuro"`.
 
@@ -97,12 +97,12 @@ O nome de exibição é **opcional** (a coluna `perfis.nome_completo` é nullabl
 - **Resultado esperado:** O `<html>` troca `data-tema-resolvido` de `"claro"` para `"escuro"`.
 
 ## CT-62 — Script anti-flash aplica o tema salvo antes da hidratação
-- **Pré-condições:** `localStorage["kh-tema"] = "escuro"`.
+- **Pré-condições:** `localStorage["acervo-tema"] = "escuro"`.
 - **Passos:** Executar a string `scriptAntiFlash` em jsdom.
 - **Resultado esperado:** O `<html>` recebe `data-tema="escuro"`, `data-tema-resolvido="escuro"` e `color-scheme: dark`.
 
 ## CT-63 — Script anti-flash ignora valor inválido salvo
-- **Pré-condições:** `localStorage["kh-tema"] = "azul"` e sistema preferindo escuro.
+- **Pré-condições:** `localStorage["acervo-tema"] = "azul"` e sistema preferindo escuro.
 - **Passos:** Executar a string `scriptAntiFlash`.
 - **Resultado esperado:** O tema volta para `"sistema"` e resolve para `"escuro"`.
 

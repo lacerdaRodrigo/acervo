@@ -1,0 +1,101 @@
+# Versionamento automático.
+#
+# Por que o bump acontece no PR, e não na `main` depois do merge (que é como
+# funciona no projeto `alta`): aqui duas restrições impedem aquela receita.
+#
+# 1. A `main` é protegida com `enforce_admins: true` (ADR 11). Nem o dono do
+#    repositório nem o `github-actions[bot]` conseguem empurrar commit direto
+#    nela — o push do bump seria simplesmente rejeitado.
+# 2. Quem faz o deploy é a integração nativa Vercel↔GitHub, não o Actions. A
+#    Vercel começa a compilar no mesmo instante do push. Um bump feito depois
+#    do merge só entraria no deploy SEGUINTE, e o site no ar mostraria para
+#    sempre uma versão a menos do que o repositório diz.
+#
+# Fazendo o bump na branch do PR, os dois problemas somem: branches de feature
+# não são protegidas, e quando o merge acontece a `main` já carrega o número
+# certo — a Vercel compila exatamente a versão que o rodapé vai exibir.
+#
+# O passo é idempotente: se a versão do PR já está à frente da `main`, ele não
+# faz nada. É isso que impede o laço infinito (o push do bot dispara um novo
+# `synchronize`, que cai no caso "já bumpado" e encerra) e é também o que faz
+# um bump manual de minor/major ser respeitado em vez de sobrescrito.
+name: Versão
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: write
+
+jobs:
+  bump:
+    name: Incrementar a versão
+    runs-on: ubuntu-latest
+    # PRs do Dependabot e de forks recebem um GITHUB_TOKEN somente-leitura: o
+    # push falharia. O Dependabot ainda força-empurra suas branches, o que
+    # descartaria o commit de bump de qualquer forma.
+    if: >-
+      github.actor != 'dependabot[bot]' &&
+      github.event.pull_request.head.repo.full_name == github.repository
+    steps:
+      - name: Baixar o código do repositório
+        uses: actions/checkout@v7
+        with:
+          # Faz checkout da branch do PR (e não do merge commit efêmero que o
+          # GitHub cria por padrão) — é nela que o commit de bump precisa cair.
+          ref: ${{ github.head_ref }}
+          fetch-depth: 0
+
+      - name: Instalar o Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 22
+
+      - name: Calcular a nova versão
+        id: versao
+        run: |
+          set -euo pipefail
+          git fetch origin main --quiet
+
+          git show origin/main:package.json > /tmp/package-main.json
+          VERSAO_MAIN=$(node -p "require('/tmp/package-main.json').version")
+          VERSAO_PR=$(node -p "require('$PWD/package.json').version")
+
+          echo "main: v$VERSAO_MAIN | PR: v$VERSAO_PR"
+
+          # `sort -V` ordena por versão semântica (1.0.10 > 1.0.9, ao contrário
+          # da ordem alfabética). Se o PR já está à frente, não há o que fazer:
+          # ou o bot já bumpou, ou houve um bump manual de minor/major.
+          MAIOR=$(printf '%s\n%s\n' "$VERSAO_MAIN" "$VERSAO_PR" | sort -V | tail -1)
+          if [ "$VERSAO_PR" != "$VERSAO_MAIN" ] && [ "$MAIOR" = "$VERSAO_PR" ]; then
+            echo "O PR já está à frente da main (v$VERSAO_PR) — nada a fazer."
+            echo "bumpou=nao" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          MAJOR=$(echo "$VERSAO_MAIN" | cut -d. -f1)
+          MINOR=$(echo "$VERSAO_MAIN" | cut -d. -f2)
+          PATCH=$(echo "$VERSAO_MAIN" | cut -d. -f3)
+          NOVA="$MAJOR.$MINOR.$((PATCH + 1))"
+
+          # `npm version` mantém package.json e package-lock.json coerentes;
+          # --no-git-tag-version impede que ele crie commit e tag por conta.
+          npm version "$NOVA" --no-git-tag-version
+
+          echo "Versão: v$VERSAO_MAIN  ->  v$NOVA"
+          echo "nova=$NOVA" >> "$GITHUB_OUTPUT"
+          echo "bumpou=sim" >> "$GITHUB_OUTPUT"
+
+      - name: Commitar o bump na branch do PR
+        if: steps.versao.outputs.bumpou == 'sim'
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add package.json package-lock.json
+          git diff --staged --quiet && echo "Nada a commitar." && exit 0
+          git commit -m "chore: versão ${{ steps.versao.outputs.nova }}"
+          git push origin "HEAD:${{ github.head_ref }}"
+          echo "Versão v${{ steps.versao.outputs.nova }} registrada na branch do PR."

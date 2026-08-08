@@ -20,8 +20,8 @@ export type TemaResolvido = "claro" | "escuro";
 /** Ordem de exibição no seletor. */
 export const TEMAS: Tema[] = ["claro", "escuro", "sistema"];
 
-/** Chave no localStorage (prefixo kh = Knowledge Hub). */
-export const CHAVE_TEMA = "kh-tema";
+/** Chave no localStorage. */
+export const CHAVE_TEMA = "acervo-tema";
 
 /** Sem preferência salva, seguimos o sistema operacional. */
 export const TEMA_PADRAO: Tema = "sistema";
